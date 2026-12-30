@@ -1,0 +1,25 @@
+#!/bin/sh
+set -eu
+PATH=/usr/sbin:/usr/bin:/sbin:/bin
+export PATH
+dir=/etc/frontview-tls
+bin=$dir/frontview-tls
+cd "$dir"
+ulimit -c 0
+case "$1" in
+ start)
+  read nas pc < addresses
+  test -s key.pem && test -s cert.pem || exit 1
+  start-stop-daemon --start --oknodo --background --chdir "$dir" \
+    --chuid 65532:65532 --exec "$bin" -- "$nas" "$pc"
+  ;;
+ stop)
+  start-stop-daemon --stop --oknodo --exec "$bin"
+  ;;
+ restart)
+  "$0" stop
+  sleep 1
+  "$0" start
+  ;;
+ *) exit 2 ;;
+esac

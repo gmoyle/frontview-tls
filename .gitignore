@@ -1,0 +1,9 @@
+build/
+*.key
+*.pem
+addresses
+*.conf
+*.log
+*.bin
+.env
+__pycache__/

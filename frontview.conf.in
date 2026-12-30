@@ -1,0 +1,10 @@
+Listen 127.0.0.1:18080
+<VirtualHost 127.0.0.1:18080>
+ SSLEngine off
+ ServerName https://NAS_IPV4:8443
+ <Location />
+  Order Deny,Allow
+  Deny from all
+  Allow from 127.0.0.1
+ </Location>
+</VirtualHost>
