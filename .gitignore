@@ -7,3 +7,9 @@ addresses
 *.bin
 .env
 __pycache__/
+
+monitor/monitor
+*.zip
+*.pyc
+*.original
+*.backup

@@ -1,0 +1,16 @@
+#!/bin/sh
+set -eu
+PATH=/usr/sbin:/usr/bin:/sbin:/bin
+export PATH
+dir=/etc/readynas-monitor
+cd "$dir"
+ulimit -c 0
+case "$1" in
+ start)
+  read nas client < addresses
+  start-stop-daemon --start --oknodo --background --chdir "$dir" \
+   --chuid 65531:65531 --exec "$dir/monitor" -- "$nas" "$client" ;;
+ stop) start-stop-daemon --stop --oknodo --exec "$dir/monitor" ;;
+ restart) "$0" stop; sleep 1; "$0" start ;;
+ *) exit 2 ;;
+esac

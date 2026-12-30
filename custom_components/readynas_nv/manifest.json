@@ -1,0 +1,11 @@
+{
+ "domain":"readynas_nv",
+ "name":"ReadyNAS NV+ Monitor",
+ "version":"0.1.0",
+ "codeowners":[],
+ "config_flow":true,
+ "documentation":"https://github.com/gmoyle/frontview-tls/tree/main/monitor",
+ "iot_class":"local_polling",
+ "integration_type":"device",
+ "requirements":[]
+}

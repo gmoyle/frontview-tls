@@ -1,8 +1,18 @@
-# FrontView TLS for ReadyNAS NV+ v1
+# FrontView TLS · Community Edition for ReadyNAS NV+ v1
 
 Experimental HTTPS relay for the original SPARC ReadyNAS NV+ v1 running RAIDiator 4.1.16. It runs on the NAS. FrontView still handles authentication, permissions and the application UI.
 
 A browser connects to TCP 8443 with TLS 1.2 or 1.3. The relay forwards the connection to an Apache virtual host on 127.0.0.1:18080. The stock listeners remain in place. One configured client IPv4 address is allowed. Up to 12 child processes handle concurrent connections. Each worker exits after a maximum of five minutes, so avoid long uploads or firmware updates through this experimental endpoint.
+
+## Optional components
+
+| Component | Purpose | Setup |
+|---|---|---|
+| Community Edition | Adds a header link and browser tab title on HTTPS port 8443. Keeps the original attribution. | [Apply or remove the header](community/) |
+| NAS monitor | Serves read-only system and music folder statistics on port 8444 for one Home Assistant client. | [Build and install the monitor](monitor/) |
+| Home Assistant | Groups 30 sensors on one device using one HTTPS request per minute. Includes an example dashboard. | [Install the integration](monitor/#home-assistant) · [Plugin source](custom_components/readynas_nv/) |
+
+These optional components are independent. The monitor does not need the admin relay. The repository includes no NETGEAR UI files, credentials, or device certificates.
 
 ## Scope and limitations
 
@@ -14,7 +24,7 @@ A browser connects to TCP 8443 with TLS 1.2 or 1.3. The relay forwards the conne
 
 ## Build on x86-64 Linux
 
-Use [Bootlin SPARC V8 uClibc](https://toolchains.bootlin.com/downloads/releases/toolchains/sparcv8/tarballs/) stable 2026.08-1. Verify the archive against the upstream SHA-256, extract it and put its bin directory on PATH. Run `sh build.sh` with curl, tar, bzip2, file and sha256sum installed. The script downloads and verifies [Mbed TLS 3.6.8](https://github.com/Mbed-TLS/mbedtls/releases/tag/mbedtls-3.6.8) and produces `build/frontview-tls`. The tested build used equivalent commands inside a temporary Debian VM. Review upstream licensing before redistributing linked binaries.
+Use [Bootlin SPARC V8 uClibc](https://toolchains.bootlin.com/downloads/releases/toolchains/sparcv8/tarballs/) stable 2026.08-1. Verify the archive against the upstream SHA-256, extract it and put its bin directory on PATH. Run `sh build.sh` with curl, tar, bzip2, file and sha256sum installed. The script downloads and verifies [Mbed TLS 3.6.8](https://github.com/Mbed-TLS/mbedtls/releases/tag/mbedtls-3.6.8) and produces `build/frontview-tls` and `build/monitor`. The tested build used equivalent commands inside a temporary Debian VM. Review upstream licensing before redistributing linked binaries.
 
 ## Manual installation
 

@@ -1,0 +1,23 @@
+{
+  "title": "ReadyNAS NV+ Monitor",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to the ReadyNAS monitor",
+        "description": "Use the monitoring certificate fingerprint from installation. The NAS admin password is never required.",
+        "data": {
+          "host": "NAS IPv4 address",
+          "fingerprint": "Monitor certificate SHA-256 fingerprint"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Check port 8444 and the allowed Home Assistant address.",
+      "pin_mismatch": "The certificate did not match. Verify the fingerprint independently.",
+      "invalid_data": "Check the private IPv4 address, fingerprint and collector version."
+    },
+    "abort": {
+      "already_configured": "This NAS is already configured."
+    }
+  }
+}

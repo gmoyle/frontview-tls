@@ -16,7 +16,13 @@ for src in *.c; do
    -I../include -I. -c "$src"
 done
 sparc-linux-ar rcs ../../tls.a ./*.o
-sparc-linux-gcc -static -Os -s -mcpu=v8 -msoft-float -I../include \
- "$root/frontview-tls.c" entropy_poll.c '-DMBEDTLS_PLATFORM_DEV_RANDOM="/dev/urandom"' \
- ../../tls.a -Wl,--gc-sections -o ../../frontview-tls
-file ../../frontview-tls
+for target in frontview-tls monitor; do
+ case "$target" in
+   frontview-tls) source="$root/frontview-tls.c" ;;
+   monitor) source="$root/monitor/monitor.c" ;;
+ esac
+ sparc-linux-gcc -static -Os -s -mcpu=v8 -msoft-float -I../include \
+   "$source" entropy_poll.c '-DMBEDTLS_PLATFORM_DEV_RANDOM="/dev/urandom"' \
+   ../../tls.a -Wl,--gc-sections -o "../../$target"
+ file "../../$target"
+done

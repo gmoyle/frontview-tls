@@ -1,0 +1,68 @@
+title: ReadyNAS
+views:
+  - title: ReadyNAS
+    path: readynas
+    icon: mdi:nas
+    cards:
+      - type: entities
+        title: Storage health
+        entities:
+          - sensor.readynas_nv_volume_status
+          - sensor.readynas_nv_raid_redundancy
+          - sensor.readynas_nv_volume_available
+          - sensor.readynas_nv_volume_used
+          - sensor.readynas_nv_volume_capacity
+          - sensor.readynas_nv_allocated_inodes
+          - sensor.readynas_nv_health_sample_age
+      - type: gauge
+        name: Volume used
+        entity: sensor.readynas_nv_volume_usage
+        min: 0
+        max: 100
+        severity:
+          green: 0
+          yellow: 80
+          red: 90
+      - type: history-graph
+        title: Processor
+        hours_to_show: 12
+        entities:
+          - sensor.readynas_nv_cpu_busy
+          - sensor.readynas_nv_cpu_i_o_wait
+      - type: entities
+        title: System
+        entities:
+          - sensor.readynas_nv_one_minute_load
+          - sensor.readynas_nv_memory_used_excluding_cache
+          - sensor.readynas_nv_swap_used
+          - sensor.readynas_nv_uptime
+          - sensor.readynas_nv_fan_speed
+      - type: history-graph
+        title: Temperatures
+        hours_to_show: 24
+        entities:
+          - sensor.readynas_nv_enclosure_temperature
+          - sensor.readynas_nv_drive_1_temperature
+          - sensor.readynas_nv_drive_2_temperature
+          - sensor.readynas_nv_drive_3_temperature
+          - sensor.readynas_nv_drive_4_temperature
+      - type: entities
+        title: Drives
+        entities:
+          - sensor.readynas_nv_drive_1_status
+          - sensor.readynas_nv_drive_2_status
+          - sensor.readynas_nv_drive_3_status
+          - sensor.readynas_nv_drive_4_status
+      - type: history-graph
+        title: Ethernet
+        hours_to_show: 6
+        entities:
+          - sensor.readynas_nv_network_receive
+          - sensor.readynas_nv_network_transmit
+      - type: entities
+        title: Music folder
+        entities:
+          - sensor.readynas_nv_music_folder_files
+          - sensor.readynas_nv_music_folder_size
+          - sensor.readynas_nv_music_inventory_updated
+          - sensor.readynas_nv_music_inventory_errors

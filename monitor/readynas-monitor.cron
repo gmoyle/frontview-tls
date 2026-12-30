@@ -1,0 +1,4 @@
+SHELL=/bin/sh
+PATH=/usr/bin:/bin
+* * * * * admin /usr/bin/perl /etc/readynas-monitor/snapshot.pl
+17 3 * * 0 admin /usr/bin/nice -n 19 /usr/bin/perl /etc/readynas-monitor/snapshot.pl inventory
