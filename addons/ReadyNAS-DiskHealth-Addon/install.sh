@@ -26,6 +26,6 @@ on=1; grep -q "^DISKHEALTH=0" /etc/default/services && on=0
 sed -i '/^DISKHEALTH=/d;/^DISKHEALTH_SUPPORT=/d' /etc/default/services
 printf 'DISKHEALTH=%s\nDISKHEALTH_SUPPORT=1\n' $on >> /etc/default/services
 sed -i '/^DISKHEALTH!!/d' $A/addons.conf
-echo "DISKHEALTH!!Disk Health!!1.0.0!!$A/bin/DISKHEALTH/start.sh!!$A/bin/DISKHEALTH/stop.sh!!Other" >> $A/addons.conf
+echo "DISKHEALTH!!Disk Health!!1.0.1!!$A/bin/DISKHEALTH/start.sh!!$A/bin/DISKHEALTH/stop.sh!!Other" >> $A/addons.conf
 killall -USR1 apache-ssl
 echo "INSTALLED. Disk Health is `[ $on = 1 ] && echo on || echo off`."

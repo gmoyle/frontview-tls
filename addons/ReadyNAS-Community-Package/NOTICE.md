@@ -2,7 +2,7 @@
 
 | Software | Licence | Source |
 |---|---|---|
-| Samba 3.6.25, modified | GPL v3 ([text](COPYING-GPL3.txt)) | In `ReadyNAS-Community-1.0.0-source.zip`, with every change and build script |
+| Samba 3.6.25, modified | GPL v3 ([text](COPYING-GPL3.txt)) | In `ReadyNAS-Community-1.0.1-source.zip`, with every change and build script |
 | Mbed TLS 3.6.8 | Apache 2.0 or GPL v2+ ([text](LICENSE-MbedTLS.txt)) | [Mbed TLS releases](https://github.com/Mbed-TLS/mbedtls/releases/tag/mbedtls-3.6.8) |
 | uClibc-ng, linked in from the Bootlin SPARC toolchain 2026.08-1 | LGPL v2.1 | [Bootlin toolchains](https://toolchains.bootlin.com/) |
 

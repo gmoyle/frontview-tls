@@ -53,7 +53,7 @@ self.DISKHEALTH_result = function(d)
 self.DISKHEALTH_disk = function(d, on, busy)
 {
   var n = d('number'), verdict = d('verdict');
-  var words = { good: ['#007000', 'No problems reported'], watch: ['#a05a00', 'Worth watching'], bad: ['#b00000', 'Failing: back up and replace this disk'],
+  var words = { good: ['#007000', 'No problems reported'], passed: ['#007000', 'Passed its Full test'], watch: ['#a05a00', 'Worth watching'], bad: ['#b00000', 'Failing: back up and replace this disk'],
     asleep: ['#666666', 'Asleep'], missing: ['#666666', 'No disk, or it did not answer'], unknown: ['#666666', 'Does not report its health'] }[verdict] || ['#666666', 'Could not check'];
   var html = '<div style="border-top:1px solid #cccccc;padding:6px 0;"><b>Disk ' + n + '</b> ' + d('model') + ' ' + d('serial') +
     '<br /><b style="color:' + words[0] + ';">' + words[1] + '</b>';
@@ -66,7 +66,11 @@ self.DISKHEALTH_disk = function(d, on, busy)
   if (d('unreadable') > 0) { facts.push('Unreadable sectors: ' + DISKHEALTH_number(d('unreadable'))); }
   if (d('errors') > 0) { facts.push('Errors logged: ' + DISKHEALTH_number(d('errors'))); }
   html += '<br />' + facts.join(' &nbsp;|&nbsp; ');
-  if (d('pending') > 0)
+  if (verdict == 'passed')
+  {
+    html += '<br />The Full test read the whole disk without a problem, so the waiting number looks like an old count. It has not changed since at least ' + d('since') + '.';
+  }
+  else if (d('pending') > 0)
   {
     html += '<br />' + (d('since') ? 'The waiting number has not changed since at least ' + d('since') + '. ' : '') +
       (d('pending') >= 65000 ? 'A number this close to 65,536 can be a fault in the counter. ' : '') + 'A Full test can show whether the disk is readable.';

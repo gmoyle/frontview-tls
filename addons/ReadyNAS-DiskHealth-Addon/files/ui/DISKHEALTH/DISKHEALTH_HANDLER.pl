@@ -38,10 +38,17 @@ sub disk
     {
       ($d{test}, $d{result}, $d{tested}, $d{sector}) = ($1, $2, $4, $5);
     }
+    # The newest Full test that reached a result; one that was stopped says nothing either way
+    if (!$d{full} && /^#\s*\d+\s+Extended\s.*?\s{2,}(\S.*?)\s+\d+%\s+(\d+)\s/)
+    {
+      my ($result, $at) = ($1, $2);
+      ($d{full}, $d{fulltested}) = ($result, $at) if $result !~ /^(Aborted|Interrupted|Self-test routine in progress)/;
+    }
   }
   # The disk's own test list counts hours only up to 65535 and then starts again
   $d{ago} = ($d{hours} - $d{tested}) % 65536 if $d{test} && $d{hours} ne "";
   $d{since} = since($d{serial}, $d{pending}) if $d{pending};
+  $d{fullago} = ($d{hours} - $d{fulltested}) % 65536 if $d{full} && $d{hours} ne "";
   $d{verdict} = verdict(\%d);
   return \%d;
 }
@@ -51,9 +58,20 @@ sub verdict
   my $d = shift;
   return $d->{state} if $d->{state} ne "ready";
   return "unknown" if $d->{passed} eq "";
-  return "bad" if !$d->{passed} || ($d->{result} =~ /failure|fatal/i);
-  return "watch" if $d->{pending} || $d->{replaced} || $d->{unreadable} || $d->{errors};
+  return "bad" if !$d->{passed} || ($d->{result} =~ /failure|fatal/i) || ($d->{full} =~ /failure|fatal/i);
+  return "watch" if $d->{replaced} || $d->{unreadable} || $d->{errors};
+  return cleared($d) ? "passed" : "watch" if $d->{pending};
   return "good";
+}
+
+# True when a Full test in the last 90 running days read the whole disk without a problem,
+# and the number of waiting sectors was already the same before that test.
+sub cleared
+{
+  my $d = shift;
+  return 0 if $d->{full} !~ /^Completed without error/ || $d->{fullago} eq "" || $d->{fullago} > 2160 || !$d->{since};
+  my @t = localtime(time - $d->{fullago} * 3600);
+  return $d->{since} le sprintf("%04d-%02d-%02d", $t[5] + 1900, $t[4] + 1, $t[3]) ? 1 : 0;
 }
 
 # The earliest saved report from which this disk's waiting sectors have stayed at today's number

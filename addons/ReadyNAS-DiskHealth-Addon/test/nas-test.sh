@@ -19,5 +19,9 @@ reset; echo DISKHEALTH=0 > services; r=`page 'command=Test&disk=1&type=quick'`; 
 reset; cp failed-hde hde; cp passed-hdg hdg; cp unhealthy-hdi hdi; cp asleep hdc; r=`page command=Status`; ok "failed test is bad" "$r" "<verdict>bad</verdict>"; ok "failure sector" "$r" "<sector>123456789</sector>"; ok "hours wrap handled" "$r" "<ago>27</ago>"; ok "asleep" "$r" "<verdict>asleep</verdict>"; ok "passed test" "$r" "<result>Completed without error</result>"
 [ "$1" = show ] && echo "$r" > /tmp/dh2.xml
 cp missing hdi; r=`page command=Status`; ok "missing disk" "$r" "<verdict>missing</verdict>"; a=`echo "$r" | sed 's/.*<number>4//'`; no "missing disk not called bad" "$a" "bad"
+v() { reset; cp $1 hde; page command=Status | sed 's/.*<number>2//;s/<number>3.*//;s/.*<verdict>\([a-z]*\).*/verdict-\1/' | tail -1; }
+ok "passed full test clears an old count" "`v full-passed-hde`" verdict-passed; ok "still clear after a later quick or stopped test" "`v full-then-short-hde`" verdict-passed
+ok "old full test does not" "`v full-old-hde`" verdict-watch; ok "replaced sectors still watched" "`v full-replaced-hde`" verdict-watch; ok "failed full test not hidden by a quick pass" "`v full-failed-hde`" verdict-bad
+mkdir away; mv logs/* away; ok "count with no history still watched" "`v full-passed-hde`" verdict-watch; mv away/* logs; sed -i 's/65469/12/' logs/*; ok "changed count still watched" "`v full-passed-hde`" verdict-watch
 t=`date +%s`; r=`REAL="sudo /usr/sbin/smartctl" page command=Status`; ok "real disks answer as FrontView's admin" "$r" "<model>WDC"; echo "real status took about $((`date +%s`-t)) s"; echo "$r" | tr '>' '\n' | grep -c '/verdict'
-bash files/bin/DISKHEALTH/stop.sh 2>/dev/null; [ $bad = 0 ] && echo ALL PASS || echo SOME FAILED
+[ $bad = 0 ] && echo ALL PASS || echo SOME FAILED

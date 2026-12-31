@@ -3,6 +3,7 @@
 A=/etc/frontview/addons
 $A/bin/COMMUNITY/stop.sh
 $A/bin/COMMUNITY/tune.sh undo
+$A/bin/COMMUNITY/icon.sh undo
 rm -rf $A/bin/COMMUNITY $A/ui/COMMUNITY $A/ui/LITE
 rm -f /etc/frontview/apache/addons/COMMUNITY.conf /etc/frontview/apache/addons/LITE.conf
 sed -i '/^COMMUNITY=/d;/^COMMUNITY_SUPPORT=/d' /etc/default/services
