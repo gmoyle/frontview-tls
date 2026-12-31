@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ReadyNAS</title>
+<style>
+:root{color-scheme:light dark;--bg:#f3f4f6;--card:#fff;--ink:#1b1f24;--dim:#5b6470;--line:#dfe3e8;--ok:#1a7f45;--bad:#b3261e;--key:#1f5fbf}
+@media(prefers-color-scheme:dark){:root{--bg:#14171a;--card:#1e2226;--ink:#e9ecef;--dim:#a3acb5;--line:#343a40;--ok:#5fcf8b;--bad:#ff8a80;--key:#8ab8ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Segoe UI",system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:24px 16px}header{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-bottom:16px}
+h1{font-size:24px;margin:0;flex:1}h2{font-size:17px;margin:0 0 10px}a{color:var(--key)}
+section{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}.grid span,.dim{color:var(--dim);font-size:14px}.grid b{display:block;font-weight:600}
+.row{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.row:first-of-type{border-top:0}.row>div{flex:1;min-width:0;overflow-wrap:anywhere}
+.ok{color:var(--ok)}.bad{color:var(--bad)}progress{width:100%;height:10px;accent-color:var(--key)}
+button{font:inherit;padding:7px 14px;min-width:92px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}button:disabled{opacity:.55;cursor:default}
+#note:empty{display:none}#note{border-left:4px solid var(--key)}
+</style></head><body><main>
+<header><h1>ReadyNAS</h1><span class="dim" id="when">Loading</span><button id="refresh">Refresh</button><a href="/admin/">Full FrontView</a></header>
+<section id="note" role="status"></section>
+<section><h2>Status</h2><div class="grid" id="status"></div></section>
+<section><h2>Shares</h2><div id="shares"></div></section>
+<section><h2>Services</h2>
+<div class="row"><div><b>SMB2 file sharing</b> <span id="smb2_state">checking</span><br><span class="dim">Your shares for Windows and Sonos. Switching disconnects anyone using them.</span></div><button id="smb2" disabled>-</button></div>
+<div class="row"><div><b>Home Assistant monitor</b> <span id="ha_state">checking</span><br><span class="dim">Sends this NAS's readings to your dashboard.</span></div><button id="ha" disabled>-</button></div>
+</section></main>
+<script>
+var el=function(id){return document.getElementById(id)},now={},busy=false;
+var services={
+  smb2:{url:'/addons/SMB2/SMB2_HANDLER.pl',header:'X-SMB2',name:'SMB2 file sharing',on:'Turn SMB2 on? Anyone using a share will be disconnected.',off:'Turn SMB2 off? Everyone using a share will be disconnected, and Windows and Sonos may not be able to connect until it is back on.'},
+  ha:{url:'/addons/HAMONITOR/HAMONITOR_HANDLER.pl',header:'X-HAMONITOR',name:'Home Assistant monitor',on:'',off:'Turn the monitor off? Your Home Assistant dashboard will stop getting readings from this NAS.'}};
+function note(text){el('note').textContent=text||''}
+function make(tag,text,cls){var e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e}
+function space(bytes){return bytes>=1e12?(bytes/1e12).toFixed(2)+' TB':Math.round(bytes/1e9)+' GB'}
+function length(s){var d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);return d?d+' d '+h+' h':h?h+' h '+m+' min':m+' min'}
+function ask(method,url,header,body,done){
+  var r=new XMLHttpRequest();r.open(method,url,true);r.timeout=90000;
+  if(header){r.setRequestHeader(header,'1');r.setRequestHeader('Content-Type','application/x-www-form-urlencoded')}
+  r.onloadend=function(){done(r)};r.send(body)}
+function show(d){
+  now=d;var g=el('status');g.textContent='';
+  function item(label,value,cls){var c=document.createElement('div');c.appendChild(make('span',label));c.appendChild(make('b',value,cls));g.appendChild(c);return c}
+  var fresh=d.age!==undefined&&d.age<300,none='No recent reading';
+  if(!fresh){item('Disks and space',none,'bad')}else{
+    item('Volume',d.volume_ok!==1?'Needs attention':d.redundant===1?'Healthy and protected':'Not protected',d.volume_ok===1&&d.redundant===1?'ok':'bad');
+    var temps=[],bad=[],count=0;for(var i=1;i<5;i++){if(d['disk'+i+'_ok']===undefined)continue;count++;if(!d['disk'+i+'_ok'])bad.push(i);if(d['disk'+i+'_temp']!==undefined)temps.push(d['disk'+i+'_temp'])}
+    item('Disks',bad.length?'Disk '+bad.join(', ')+' needs attention':count+' healthy'+(temps.length?', '+Math.min.apply(0,temps)+' to '+Math.max.apply(0,temps)+' \u00b0C':''),bad.length||!count?'bad':'ok');
+    if(d.capacity){var c=item('Space',space(d.available)+' free of '+space(d.capacity)),p=document.createElement('progress');p.max=d.used+d.available;p.value=d.used;p.setAttribute('aria-label','Space used');c.appendChild(p)}
+    item('Temperature and fan',(d.temperature===undefined?'-':d.temperature+' \u00b0C')+', '+(d.fan===undefined?'-':d.fan+' RPM'))}
+  item('Processor load and memory',d.load+', '+(d.mem===undefined?'-':d.mem+'% used'));
+  item('Running for',length(d.uptime));
+  item('Using shares now',d.devices.length?d.devices.join(', '):'Nobody');
+  var s=el('shares');s.textContent='';
+  d.shares.forEach(function(x){
+    var path='\\\\'+location.hostname+'\\'+x[0],row=make('div','','row'),info=document.createElement('div'),b=make('button','Copy path');
+    info.appendChild(make('b',x[0]));info.appendChild(make('span',' '+x[1],'dim'));info.appendChild(document.createElement('br'));info.appendChild(make('span',path,'dim'));
+    b.onclick=function(){var t=document.createElement('textarea');t.value=path;document.body.appendChild(t);t.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}document.body.removeChild(t);b.textContent=ok?'Copied':'Copy failed';setTimeout(function(){b.textContent='Copy path'},1500)};
+    row.appendChild(info);row.appendChild(b);s.appendChild(row)});
+  for(var k in services){el(k+'_state').textContent=d[k]?'On':'Off';el(k+'_state').className=d[k]?'ok':'dim';el(k).textContent=d[k]?'Turn off':'Turn on';el(k).disabled=busy}
+  el('when').textContent='Updated '+new Date().toLocaleTimeString()}
+function refresh(done){
+  if(busy&&!done)return;el('refresh').disabled=true;
+  ask('GET','status.pl',null,null,function(r){
+    el('refresh').disabled=false;var d=null;try{d=JSON.parse(r.responseText)}catch(e){}
+    if(d&&d.shares){show(d)}else{el('when').textContent='Not up to date';note(d&&d.error||'The ReadyNAS did not answer. Reload the page to try again.')}
+    if(done)done()})}
+function toggle(k){
+  var s=services[k],on=!now[k],q=on?s.on:s.off;if(busy||q&&!confirm(q))return;
+  busy=true;for(var i in services)el(i).disabled=true;note('Turning '+s.name+(on?' on':' off')+'. This can take up to a minute.');
+  ask('POST',s.url,s.header,'command=Toggle&enabled='+(on?'checked':'unchecked'),function(r){
+    var x=r.responseXML,get=function(t){var e=x&&x.getElementsByTagName(t)[0];return e?e.textContent:''},ok=r.status===200&&get('status')==='success',error=get('error');
+    busy=false;refresh(function(){note(ok?s.name+' is '+(on?'on.':'off.'):error||'No clear answer from the ReadyNAS. Check the switch below for its current state.')})})}
+el('refresh').onclick=function(){note('');refresh()};el('smb2').onclick=function(){toggle('smb2')};el('ha').onclick=function(){toggle('ha')};
+refresh();setInterval(function(){if(!document.hidden)refresh()},60000);
+</script></body></html>

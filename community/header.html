@@ -2,7 +2,8 @@
 <script type="text/javascript">
 (function () {
   if (location.protocol !== "https:" || location.port !== "8443") return;
-  var cell = document.querySelector("td.logoNetGear");
+  var model = document.getElementById("model");
+  var cell = model && model.parentNode;
   if (!cell || document.getElementById("fv-community")) return;
   var badge = document.createElement("a");
   badge.id = "fv-community";
@@ -11,10 +12,12 @@
   badge.rel = "noopener noreferrer";
   badge.title = "FrontView TLS community project on GitHub";
   badge.setAttribute("aria-label", "FrontView TLS Community Edition, view project on GitHub");
-  badge.style.cssText = "display:inline-flex;align-items:center;gap:9px;vertical-align:top;margin:10px 0 0 18px;padding:0 11px;height:30px;border-radius:5px;background:#143858;color:#fff;white-space:nowrap;text-decoration:none;font:600 13px/1 Arial,sans-serif;box-sizing:border-box";
+  badge.style.cssText = "display:inline-flex;align-items:center;gap:9px;vertical-align:middle;position:relative;top:-11px;margin:0 14px 0 0;padding:0 11px;height:26px;border-radius:5px;background:#143858;color:#fff;white-space:nowrap;text-decoration:none;font:600 13px/1 Arial,sans-serif;box-sizing:border-box";
   badge.innerHTML = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="#69e2cf" stroke-width="1.6" stroke-linejoin="round"><path d="M8 1.2L14 3.5V7Q14 12 8 15Q2 12 2 7V3.5Z"/><path d="M5 7.8L7.2 10 11 5.8"/></svg><span style="font:600 13px Arial,sans-serif;color:white">FrontView TLS</span><span style="border-left:1px solid #52738d;padding-left:9px;color:#aaf4e8;font:normal 12px Arial,sans-serif">Community Edition</span>';
   cell.style.whiteSpace = "nowrap";
-  cell.appendChild(badge);
+  model.style.position = "relative";
+  model.style.top = "-7px";
+  cell.insertBefore(badge, model);
   document.title = document.title.replace("ReadyNAS Frontview", "ReadyNAS FrontView TLS - Community Edition");
 }());
 </script>

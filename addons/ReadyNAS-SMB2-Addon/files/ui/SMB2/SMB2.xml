@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<addon>
+  <name>SMB2</name>
+  <friendly_name>SMB2 file sharing</friendly_name>
+  <version>1.2.0</version>
+  <set_url>SMB2_HANDLER.pl</set_url>
+  <preaction>SMB2_preaction</preaction>
+  <onloadaction>SMB2_onloadaction</onloadaction>
+</addon>

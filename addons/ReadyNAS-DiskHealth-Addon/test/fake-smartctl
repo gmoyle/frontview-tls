@@ -1,0 +1,8 @@
+#!/bin/bash
+# Stand-in for smartctl: answers from $DH_T/<disk>, and only pretends to start or stop tests
+for a; do dev=$a; done; d=${dev#/dev/}; echo "$*" >> $DH_T/calls
+case "$1" in
+  -t) [ -f $DH_T/refuse ] || cp $DH_T/running-hdc $DH_T/$d ;;
+  -X) [ -f $DH_T/refuse ] || cp $DH_T/idle $DH_T/$d ;;
+  *) cat $DH_T/$d ;;
+esac

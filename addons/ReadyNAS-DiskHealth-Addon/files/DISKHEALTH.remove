@@ -1,0 +1,11 @@
+#!/bin/bash
+# Removes the Disk Health page and stops any test it started. The disks and your files are not changed.
+A=/etc/frontview/addons
+[ -x $A/bin/DISKHEALTH/stop.sh ] && $A/bin/DISKHEALTH/stop.sh
+rm -rf $A/bin/DISKHEALTH $A/ui/DISKHEALTH
+rm -f /etc/frontview/apache/addons/DISKHEALTH.conf
+sed -i '/^DISKHEALTH=/d;/^DISKHEALTH_SUPPORT=/d' /etc/default/services
+sed -i '/^DISKHEALTH!!/d' $A/addons.conf
+killall -USR1 apache-ssl
+rm -f $A/DISKHEALTH.remove
+exit 0

@@ -1,0 +1,16 @@
+#!/bin/bash
+# Removes the SMB2 add-on and restores the original file sharing. Shared files are not touched.
+# "-upgrade" keeps the passwords.
+A=/etc/frontview/addons
+[ -x $A/bin/SMB2/stop.sh ] && { $A/bin/SMB2/stop.sh || exit 1; }
+if [ "$1" = "-upgrade" ]; then
+  rm -rf $A/ui/SMB2
+  exit 0
+fi
+rm -rf $A/bin/SMB2 $A/ui/SMB2
+rm -f /etc/frontview/apache/addons/SMB2.conf
+sed -i '/^SMB2=/d;/^SMB2_SUPPORT=/d' /etc/default/services
+sed -i '/^SMB2!!/d' $A/addons.conf
+killall -USR1 apache-ssl
+rm -f $A/SMB2.remove
+exit 0

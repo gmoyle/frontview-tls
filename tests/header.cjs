@@ -8,11 +8,11 @@ for (const [protocol, port, visible] of [
   ["https:", "", false], ["https:", "8444", false]
 ]) {
   let child;
-  const cell = {style: {}, appendChild(item) { assert(!child); child = item; }};
+  const cell = {style: {}, insertBefore(item, before) { assert(!child); assert.equal(before, model); child = item; }};
+  const model = {style: {}, parentNode: cell};
   const document = {
     title: "ReadyNAS Frontview",
-    querySelector: () => cell,
-    getElementById: () => child,
+    getElementById: (id) => id === "model" ? model : child,
     createElement: () => ({style: {}, setAttribute() {}})
   };
   for (let i = 0; i < 2; i++) vm.runInNewContext(code, {document, location: {protocol, port}});

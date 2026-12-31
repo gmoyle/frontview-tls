@@ -1,0 +1,1 @@
+LABEL_SERVICE_DISKHEALTH_INFO::::<b>Disk Health</b> shows what each disk reports about itself and runs the tests built into the disks. The tests only read; your files are not changed. A Quick test takes about 2 minutes. A Full test reads the whole disk and takes several hours, and the ReadyNAS may be slower meanwhile. Turning this off stops any test that is running.

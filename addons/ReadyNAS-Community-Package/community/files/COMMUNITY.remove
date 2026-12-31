@@ -1,0 +1,12 @@
+#!/bin/bash
+# Takes Community Edition out and puts FrontView's own files back. SMB2 and Disk Health have their own Remove buttons.
+A=/etc/frontview/addons
+$A/bin/COMMUNITY/stop.sh
+$A/bin/COMMUNITY/tune.sh undo
+rm -rf $A/bin/COMMUNITY $A/ui/COMMUNITY $A/ui/LITE
+rm -f /etc/frontview/apache/addons/COMMUNITY.conf /etc/frontview/apache/addons/LITE.conf
+sed -i '/^COMMUNITY=/d;/^COMMUNITY_SUPPORT=/d' /etc/default/services
+sed -i '/^COMMUNITY!!/d' $A/addons.conf
+killall -USR1 apache-ssl
+rm -f $A/COMMUNITY.remove
+exit 0

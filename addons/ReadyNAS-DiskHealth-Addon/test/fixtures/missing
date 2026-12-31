@@ -1,0 +1,3 @@
+smartctl 5.42
+
+Smartctl open device: /dev/hdi failed: No such device

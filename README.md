@@ -1,5 +1,15 @@
 # FrontView TLS · Community Edition for ReadyNAS NV+ v1
 
+## Easy install: one file, nothing to build
+
+**[Download the experimental preview](https://github.com/gmoyle/frontview-tls/releases/tag/v1.0.0-preview)**, then follow the [install guide](addons/ReadyNAS-Community-Package/INSTALL.md). You upload one `.bin` file in FrontView. It adds modern HTTPS, SMB2 (switched off until you want it), Disk Health, a light status page and a faster FrontView. It is an add-on, not a firmware image, and nothing is flashed.
+
+For the SPARC ReadyNAS NV+ v1 on RAIDiator 4.1.16. Tested on one NAS so far.
+
+The rest of this page describes building and installing the original relay by hand. The packaged version differs: it needs no addresses, answers any device on the NAS's own network, and makes its own certificate.
+
+## About the relay
+
 Experimental HTTPS relay for the original SPARC ReadyNAS NV+ v1 running RAIDiator 4.1.16. It runs on the NAS. FrontView still handles authentication, permissions and the application UI.
 
 A browser connects to TCP 8443 with TLS 1.2 or 1.3. The relay forwards the connection to an Apache virtual host on 127.0.0.1:18080. The stock listeners remain in place. One configured client IPv4 address is allowed. Up to 12 child processes handle concurrent connections. Each worker exits after a maximum of five minutes, so avoid long uploads or firmware updates through this experimental endpoint.

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<addon>
+  <name>COMMUNITY</name>
+  <friendly_name>Community Edition</friendly_name>
+  <version>1.0.0</version>
+  <set_url>COMMUNITY_HANDLER.pl</set_url>
+  <preaction>COMMUNITY_preaction</preaction>
+  <onloadaction>COMMUNITY_onloadaction</onloadaction>
+</addon>
