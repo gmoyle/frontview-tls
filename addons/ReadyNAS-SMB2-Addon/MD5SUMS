@@ -5,10 +5,10 @@ e87ea765aba4e68d579099aa426b00cb  files/bin/SMB2/genconf.sh
 fc32156c98f11df17b0b1f4f0389adb9  files/bin/SMB2/lib/lowcase.dat
 6fa3db2468275286210751e869d36373  files/bin/SMB2/lib/upcase.dat
 a2445d700e8feceab56edc5d4f896474  files/bin/SMB2/running.sh
-b41b4e0a768c268dbe6d1e8ffb3eff40  files/bin/SMB2/smbd
+0455c0889f810235c9d979cb904dbf9c  files/bin/SMB2/smbd
 c75748440cad912259f9701f8ea52105  files/bin/SMB2/start.sh
 4b098fe786373b638f594329efc77f63  files/bin/SMB2/stop.sh
-9aa4c7d346515ca174ba29f0b5ee8bc5  files/bin/SMB2/testparm
+baa5578ac6acbf174c98b6f2f78c026c  files/bin/SMB2/testparm
 e4ca14ea52421e5e3c8ad4c950039a72  files/bin/SMB2/watch.sh
 e609bb299cfc4b2f659952c5deb43654  files/ui/SMB2/SMB2.html
 d2c31bcd060d5919a48a869f75ca61ef  files/ui/SMB2/SMB2.js
@@ -21,4 +21,4 @@ e484ba6225968690fb48bb04e035b87f  files/ui/SMB2/language/ja/SMB2.str
 e484ba6225968690fb48bb04e035b87f  files/ui/SMB2/language/ko/SMB2.str
 e484ba6225968690fb48bb04e035b87f  files/ui/SMB2/language/zh-cn/SMB2.str
 e484ba6225968690fb48bb04e035b87f  files/ui/SMB2/language/zh-tw/SMB2.str
-44f09741142da47525af9c1accd7e700  install.sh
+77a80809182c19abae057b2326031e80  install.sh

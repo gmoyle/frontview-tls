@@ -12,7 +12,7 @@ chown -R admin:admin $A/ui/COMMUNITY; chmod 755 $A/ui/COMMUNITY/COMMUNITY_HANDLE
 sed -i '/^COMMUNITY=/d;/^COMMUNITY_SUPPORT=/d' /etc/default/services
 printf 'COMMUNITY=1\nCOMMUNITY_SUPPORT=1\n' >> /etc/default/services
 sed -i '/^COMMUNITY!!/d' $A/addons.conf
-echo "COMMUNITY!!Community Edition!!1.0.1!!$A/bin/COMMUNITY/start.sh!!$A/bin/COMMUNITY/stop.sh!!Other" >> $A/addons.conf
+echo "COMMUNITY!!Community Edition!!1.0.2!!$A/bin/COMMUNITY/start.sh!!$A/bin/COMMUNITY/stop.sh!!Other" >> $A/addons.conf
 $A/bin/COMMUNITY/tune.sh apply
 if ! $A/bin/COMMUNITY/start.sh; then $A/COMMUNITY.remove; die "port 8443 did not open; everything in this part has been taken out"; fi
 $A/bin/COMMUNITY/icon.sh apply

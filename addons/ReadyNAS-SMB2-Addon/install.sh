@@ -45,7 +45,7 @@ fi
 sed -i '/^SMB2=/d;/^SMB2_SUPPORT=/d' /etc/default/services
 printf 'SMB2=%s\nSMB2_SUPPORT=1\n' $was >> /etc/default/services
 sed -i '/^SMB2!!/d' $A/addons.conf
-echo "SMB2!!SMB2 file sharing!!1.2.0!!$A/bin/SMB2/start.sh!!$A/bin/SMB2/stop.sh!!Other" >> $A/addons.conf
+echo "SMB2!!SMB2 file sharing!!1.2.1!!$A/bin/SMB2/start.sh!!$A/bin/SMB2/stop.sh!!Other" >> $A/addons.conf
 killall -USR1 apache-ssl
 [ $was = 1 ] && { $A/bin/SMB2/start.sh || die "updated, but it did not start; the original file sharing is running"; }
 echo "INSTALLED. SMB2 is `[ $was = 1 ] && echo on || echo off`."

@@ -1,4 +1,5 @@
 #!/bin/sh
+# Afterwards run: python fix-sdiv.py /relay frontview-tls-lan   (works around a fault in the ReadyNAS chip)
 export PATH=/tc/bin:/usr/bin:/usr/sbin:/bin:/sbin
 mount -t proc proc /proc; mount -t devtmpfs devtmpfs /dev
 exec >/dev/console 2>&1

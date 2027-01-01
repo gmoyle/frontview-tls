@@ -29,6 +29,14 @@ unredirect
 awk -v p=$PORT '{ print } /RewriteEngine on/ && !done { print "  # Next line added by Community Edition"; print "  RewriteRule ^/admin(/.*)?$ https://%{SERVER_NAME}:" p "/admin$1 [R,L]"; done=1 }' $VIRTUAL > /tmp/ce.$$ && put /tmp/ce.$$ $VIRTUAL
 if ! web_ok; then $D/stop.sh; exit 1; fi
 web_reload
+# The web server drops a reload request that arrives while it is still busy with an earlier one. Ask again until it has
+# opened its side. This waits in the background, because at startup the web server may not be running yet.
+( for i in 1 2 3 4 5 6 7 8 9 10 11 12; do
+    sleep 15
+    [ -f $VHOST ] || break
+    netstat -ltn | grep -q '127.0.0.1:18079 ' && break
+    web_reload
+  done ) >/dev/null 2>&1 </dev/null &
 start-stop-daemon --start --background --make-pidfile --pidfile $PID --chdir $D/private --chuid 65532:65532 --exec $D/frontview-tls-lan -- $PORT
 for i in 1 2 3 4 5 6 7 8 9 10; do
   netstat -ltn | grep -q "0.0.0.0:$PORT " && running && exit 0

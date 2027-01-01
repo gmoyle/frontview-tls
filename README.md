@@ -2,7 +2,7 @@
 
 ## Easy install: one file, nothing to build
 
-**[Download the experimental preview](https://github.com/gmoyle/frontview-tls/releases/tag/v1.0.1-preview)**, then follow the [install guide](addons/ReadyNAS-Community-Package/INSTALL.md). You upload one `.bin` file in FrontView. It adds modern HTTPS, SMB2 (switched off until you want it), Disk Health, the ReadyNAS icon in Windows, a light status page and a faster FrontView. It is an add-on, not a firmware image, and nothing is flashed.
+**[Download the experimental preview](https://github.com/gmoyle/frontview-tls/releases/tag/v1.0.2-preview)**, then follow the [install guide](addons/ReadyNAS-Community-Package/INSTALL.md). You upload one `.bin` file in FrontView. It adds modern HTTPS, SMB2 (switched off until you want it), Disk Health, the ReadyNAS icon in Windows, a light status page and a faster FrontView. It is an add-on, not a firmware image, and nothing is flashed.
 
 For the SPARC ReadyNAS NV+ v1 on RAIDiator 4.1.16. Tested on one NAS so far.
 
